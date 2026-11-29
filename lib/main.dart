@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-//import 'package:flutter_application_1/Presentacion/Screens/pantalla.dart';
-import 'package:flutter_application_1/Presentacion/Screens/counter.dart';
+import 'package:flutter_application_1/Presentacion/Screens/pantalla.dart';
 
 void main() {
   runApp(const MyApp());
@@ -11,6 +10,6 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(debugShowCheckedModeBanner: false, home: Rojas());
+    return MaterialApp(debugShowCheckedModeBanner: false, home: Pantalla());
   }
 }
