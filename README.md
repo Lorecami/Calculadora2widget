@@ -1,17 +1,30 @@
-# flutter_application_1
+# Calculadora Flutter - Francisco Ramírez
 
-A new Flutter project.
+Aplicación en Flutter que simula una calculadora de clicks. Permite incrementar un contador, decrementar otro y muestra la suma total de ambos en tiempo real.
 
-## Getting Started
+## ⚙️ ¿Qué hace la aplicación?
+- **Sección "+"**: Un contador que empieza en 0 y aumenta cada vez que presionas el botón verde.
+- **Sección "-"**: Un contador que empieza en 25 y disminuye cada vez que presionas el botón rojo.
+- **Total**: Suma ambos contadores. Si el resultado es negativo, el número y el borde cambian a color rojo.
 
-This project is a starting point for a Flutter application.
+## 🏗️ Buenas prácticas aplicadas
+- **Widgets reutilizables**: Se creó un widget personalizado llamado `BotonPersonalizado` para no repetir el código visual de los botones.
+- **Uso de StatefulWidget**: Tanto la pantalla principal (`CalculatorScreen`) como el botón (`BotonPersonalizado`) son `StatefulWidget`. El botón maneja su propio estado visual (cuando se presiona cambia de color) y la pantalla maneja el estado de los contadores.
 
-A few resources to get you started if this is your first Flutter project:
+## 📂 Archivos importantes
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+- **`lib/main.dart`**
+  - Es el punto de entrada. Configura el tema de la app y llama a la pantalla principal.
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+- **`lib/presentacion/screens/pantalla.dart`**
+  - Contiene la interfaz visual de la calculadora.
+  - **Lógica de estado:** Aquí están las variables `numClicksAdd`, `numClicksSubtract` y la función `total`.
+  - **Acciones:** Aquí están los métodos `_incrementAdd()` y `_decrementSubtract()` que actualizan los valores con `setState()`.
+  - **Widget `BotonPersonalizado`:** Al final del archivo se encuentra la clase del botón reutilizable. Recibe el texto, el color y la acción a ejecutar (`onPressed`), y maneja su propia animación de presión mediante su propio `StatefulWidget`.
+
+## 🚀 Cómo ejecutar el proyecto
+
+1. Abre una terminal en la raíz del proyecto (donde está el archivo `pubspec.yaml`).
+2. Descarga las dependencias necesarias:
+   ```bash
+   flutter pub get
