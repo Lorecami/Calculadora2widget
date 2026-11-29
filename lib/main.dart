@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/Presentacion/Screens/calculadoraKevinRivera.dart';
 import 'package:flutter_application_1/Presentacion/Screens/pantalla.dart';
 
 void main() {
@@ -10,6 +11,6 @@ class MyApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(debugShowCheckedModeBanner: false, home: Pantalla());
+    return MaterialApp(debugShowCheckedModeBanner: false, home: calculadoraKevin());
   }
 }
