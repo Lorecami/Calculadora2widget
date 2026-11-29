@@ -32,5 +32,5 @@ Aplicación en Flutter que simula una calculadora de clicks. Permite incrementar
    ```bash
    flutter pub get
 3. Ejecuta la aplicación directamente en tu navegador web (Chrome):
-  ```bash
-  flutter run -d chrome   
+    ```bash
+    flutter run -d chrome   
