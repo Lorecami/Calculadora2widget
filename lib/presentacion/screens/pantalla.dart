@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+// Importación directa desde la misma carpeta
+import 'boton_personalizado.dart';
 
 class CalculatorScreen extends StatefulWidget {
   const CalculatorScreen({super.key});
@@ -8,13 +10,11 @@ class CalculatorScreen extends StatefulWidget {
 }
 
 class _CalculatorScreenState extends State<CalculatorScreen> {
-  // --- VARIABLES DE ESTADO ---
   int numClicksAdd = 0;
   int numClicksSubtract = 25;
 
   int get total => numClicksAdd + numClicksSubtract;
 
-  // --- FUNCIONES DE ACCIÓN ---
   void _incrementAdd() {
     setState(() => numClicksAdd++);
   }
@@ -138,7 +138,6 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
     );
   }
 
-  // Widget reutilizable para los títulos
   Widget _buildSectionTitle(String text, IconData icon) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -153,7 +152,6 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
     );
   }
 
-  // Widget reutilizable para la caja de valor (aquí se usan los botones personalizados)
   Widget _buildValueBox({
     required String value,
     required VoidCallback onTap,
@@ -163,7 +161,6 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        // Caja del número
         Container(
           width: 190,
           height: 60,
@@ -186,71 +183,12 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
           ),
         ),
         const SizedBox(width: 12),
-        // AQUI LLAMAMOS AL WIDGET PERSONALIZADO
         BotonPersonalizado(
           label: buttonLabel,
           color: buttonColor,
           onPressed: onTap,
         ),
       ],
-    );
-  }
-}
-
-// =========================================================================
-// BUENA PRÁCTICA: Widget personalizado reutilizable para los botones
-// =========================================================================
-// El profesor pide que sea un StatefulWidget. Aunque el botón no guarda estado
-// propio (solo recibe acciones), lo hacemos StatefulWidget para cumplir el requisito.
-class BotonPersonalizado extends StatefulWidget {
-  final String label;
-  final Color color;
-  final VoidCallback onPressed;
-
-  const BotonPersonalizado({
-    super.key,
-    required this.label,
-    required this.color,
-    required this.onPressed,
-  });
-
-  @override
-  State<BotonPersonalizado> createState() => _BotonPersonalizadoState();
-}
-
-class _BotonPersonalizadoState extends State<BotonPersonalizado> {
-  // Variable local para manejar el estado visual del botón (por ejemplo, si está presionado)
-  bool _isPressed = false;
-
-  @override
-  Widget build(BuildContext context) {
-    return GestureDetector(
-      onTapDown: (_) => setState(() => _isPressed = true),
-      onTapUp: (_) => setState(() => _isPressed = false),
-      onTapCancel: () => setState(() => _isPressed = false),
-      onTap: widget.onPressed, // Ejecuta la acción que viene desde la pantalla principal
-      child: AnimatedContainer(
-        duration: const Duration(milliseconds: 100),
-        width: 54,
-        height: 54,
-        decoration: BoxDecoration(
-          shape: BoxShape.circle,
-          // Si está presionado, se hace un poco más oscuro/transparente
-          color: _isPressed 
-              ? widget.color.withOpacity(0.4) 
-              : widget.color.withOpacity(0.15),
-          border: Border.all(color: widget.color, width: 1.8),
-        ),
-        alignment: Alignment.center,
-        child: Text(
-          widget.label,
-          style: TextStyle(
-            fontSize: 26,
-            fontWeight: FontWeight.bold,
-            color: widget.color,
-          ),
-        ),
-      ),
     );
   }
 }

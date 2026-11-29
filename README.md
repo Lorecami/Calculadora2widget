@@ -8,7 +8,7 @@ Aplicación en Flutter que simula una calculadora de clicks. Permite incrementar
 - **Total**: Suma ambos contadores. Si el resultado es negativo, el número y el borde cambian a color rojo.
 
 ## 🏗️ Prácticas aplicadas
-- **Widgets reutilizables**: Se creó un widget personalizado llamado `BotonPersonalizado` para no repetir el código visual de los botones.
+- **Widgets reutilizables en archivos separados**: Se creó un widget personalizado llamado `BotonPersonalizado` en su propio archivo para no repetir el código visual de los botones.
 - **Uso de StatefulWidget**: Tanto la pantalla principal (`CalculatorScreen`) como el botón (`BotonPersonalizado`) son `StatefulWidget`. El botón maneja su propio estado visual (cuando se presiona cambia de color) y la pantalla maneja el estado de los contadores.
 
 ## 📂 Archivos importantes
@@ -20,7 +20,10 @@ Aplicación en Flutter que simula una calculadora de clicks. Permite incrementar
   - Contiene la interfaz visual de la calculadora.
   - **Lógica de estado:** Aquí están las variables `numClicksAdd`, `numClicksSubtract` y la función `total`.
   - **Acciones:** Aquí están los métodos `_incrementAdd()` y `_decrementSubtract()` que actualizan los valores con `setState()`.
-  - **Widget `BotonPersonalizado`:** Al final del archivo se encuentra la clase del botón reutilizable. Recibe el texto, el color y la acción a ejecutar (`onPressed`), y maneja su propia animación de presión mediante su propio `StatefulWidget`.
+
+- **`lib/presentacion/screens/boton_personalizado.dart`**
+  - Contiene la clase `BotonPersonalizado` (que es un `StatefulWidget`).
+  - Recibe el texto, el color y la acción a ejecutar (`onPressed`), y maneja su propia animación de presión.
 
 ## 🚀 Cómo ejecutar el proyecto
 
@@ -28,3 +31,6 @@ Aplicación en Flutter que simula una calculadora de clicks. Permite incrementar
 2. Descarga las dependencias necesarias:
    ```bash
    flutter pub get
+3. Ejecuta la aplicación directamente en tu navegador web (Chrome):
+  ```bash
+  flutter run -d chrome   

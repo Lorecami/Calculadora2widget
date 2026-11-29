@@ -1,5 +1,5 @@
-import 'package:calculadora/presentacion/screens/pantalla.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/Presentacion/Screens/pantalla.dart';
 
 
 void main() {
@@ -18,7 +18,7 @@ class MyApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
         useMaterial3: true,
       ),
-      home: const CalculatorScreen(),
+      home: CalculatorScreen(),
     );
   }
 }
