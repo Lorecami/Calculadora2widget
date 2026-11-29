@@ -7,7 +7,7 @@ Aplicación en Flutter que simula una calculadora de clicks. Permite incrementar
 - **Sección "-"**: Un contador que empieza en 25 y disminuye cada vez que presionas el botón rojo.
 - **Total**: Suma ambos contadores. Si el resultado es negativo, el número y el borde cambian a color rojo.
 
-## 🏗️ Buenas prácticas aplicadas
+## 🏗️ Prácticas aplicadas
 - **Widgets reutilizables**: Se creó un widget personalizado llamado `BotonPersonalizado` para no repetir el código visual de los botones.
 - **Uso de StatefulWidget**: Tanto la pantalla principal (`CalculatorScreen`) como el botón (`BotonPersonalizado`) son `StatefulWidget`. El botón maneja su propio estado visual (cuando se presiona cambia de color) y la pantalla maneja el estado de los contadores.
 
