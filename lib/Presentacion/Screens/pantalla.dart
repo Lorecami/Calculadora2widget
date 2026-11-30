@@ -115,7 +115,7 @@ class _PantallaState extends State<Pantalla> {
         toolbarHeight: 70,
         centerTitle: true,
         title: const Text(
-          'Dayana Carrera',
+          'Calculadora Dayana Carrera',
           style: TextStyle(
             fontWeight: FontWeight.w700,
             fontSize: 20,
